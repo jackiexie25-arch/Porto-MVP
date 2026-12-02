@@ -48,6 +48,20 @@ describe('card section details', () => {
   it('keeps calms and avoid as plain body text', async () => {
     await expect(upsertSection('calms', {}, 'Quiet room, weighted blanket')).resolves.toBeDefined();
   });
+
+  it('keeps everyday needs as plain body text, with no detail keys', async () => {
+    await expect(upsertSection('everyday', {}, 'A water bottle by the bed')).resolves.toBeDefined();
+    await expect(upsertSection('everyday', { signs: 'x' })).rejects.toThrow(/card_sections_details_ok/);
+  });
+});
+
+describe('language style', () => {
+  it('lets the family choose to use only the name', async () => {
+    const res = await as(db, user(a.uid), () =>
+      db.query(`update public.profiles set language_style = 'name_only' where id = $1`, [a.profileId]),
+    );
+    expect(res.affectedRows).toBe(1);
+  });
 });
 
 describe('setup progress', () => {

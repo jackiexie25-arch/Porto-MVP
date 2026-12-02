@@ -104,10 +104,15 @@ function aboutLines(profile: Profile): string[] {
   return lines;
 }
 
+/** Sections with one answer, kept in `body`. The rest keep two or three answers in `details`. */
+export function isSingleAnswer(kind: CardSectionKind): kind is 'calms' | 'everyday' | 'avoid' {
+  return SECTION_DETAIL_KEYS[kind].length === 0;
+}
+
 /** A section's lines as a worker reads them, from what is saved or from a draft still being typed. */
 export function sectionLines(kind: CardSectionKind, section: Pick<CardSection, 'body' | 'details'> | undefined): CardLine[] {
   if (!section) return [];
-  if (kind === 'calms' || kind === 'avoid') {
+  if (isSingleAnswer(kind)) {
     return section.body.trim() ? [{ text: section.body.trim() }] : [];
   }
   const fields = copy.sectionFields[kind] as Record<string, { worker: string }>;
@@ -116,7 +121,7 @@ export function sectionLines(kind: CardSectionKind, section: Pick<CardSection, '
     .filter((line) => line.text !== '');
 }
 
-const ORDER: readonly CardSectionKind[] = ['toileting', 'food_drink', 'overstimulation', 'calms', 'avoid'];
+const ORDER: readonly CardSectionKind[] = ['toileting', 'food_drink', 'overstimulation', 'calms', 'everyday', 'avoid'];
 
 export function pinnedCues(cues: readonly Cue[]): Cue[] {
   return cues
@@ -187,7 +192,7 @@ export function isEmptyCard(model: CardModel): boolean {
 /** Every part of the card, in the order a worker reads it. */
 export type CardPart = 'about' | CardSectionKind | 'cues' | 'who';
 
-export const CARD_PARTS: readonly CardPart[] = ['about', 'toileting', 'food_drink', 'overstimulation', 'calms', 'avoid', 'cues', 'who'];
+export const CARD_PARTS: readonly CardPart[] = ['about', 'toileting', 'food_drink', 'overstimulation', 'calms', 'everyday', 'avoid', 'cues', 'who'];
 
 /** Whether a worker would read anything in this part. */
 export function partWritten(model: CardModel, part: CardPart): boolean {
@@ -205,6 +210,7 @@ export const PART_SIZE: Record<Exclude<CardPart, 'cues'>, { questions: number; m
   food_drink: { questions: 3, minutes: 1 },
   overstimulation: { questions: 2, minutes: 1 },
   calms: { questions: 1, minutes: 1 },
+  everyday: { questions: 1, minutes: 1 },
   avoid: { questions: 1, minutes: 1 },
 };
 

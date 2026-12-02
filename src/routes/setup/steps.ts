@@ -19,7 +19,7 @@ export const STEP_INFO: readonly SetupStepInfo[] = [
   { name: names[1], parts: ['who'], minutes: 1 },
   { name: names[2], parts: ['toileting'], minutes: 2 },
   { name: names[3], parts: ['food_drink'], minutes: 2 },
-  { name: names[4], parts: ['overstimulation', 'calms', 'avoid'], minutes: 3 },
+  { name: names[4], parts: ['overstimulation', 'calms', 'everyday', 'avoid'], minutes: 3 },
   { name: names[5], parts: ['cues'], minutes: 4 },
 ];
 

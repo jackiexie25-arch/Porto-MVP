@@ -53,6 +53,7 @@ export const ARI_SECTIONS: CardSection[] = [
     updated_at: T,
   },
   { section: 'calms', details: {}, body: 'Lower the noise. Offer his headphones. Sit nearby and wait quietly.', updated_at: T },
+  { section: 'everyday', details: {}, body: 'His water bottle within reach. A small toy car to hold when we go out.', updated_at: T },
   { section: 'avoid', details: {}, body: 'Touching him without warning, lots of questions, a raised voice.', updated_at: T },
 ];
 

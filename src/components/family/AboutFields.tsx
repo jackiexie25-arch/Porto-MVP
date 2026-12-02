@@ -1,6 +1,6 @@
 import { useId } from 'react';
 import { copy } from '../../copy/en-AU';
-import { COMMUNICATION_MODES, LIMITS } from '../../data/types';
+import { COMMUNICATION_MODES, LANGUAGE_STYLES, LIMITS, type LanguageStyle } from '../../data/types';
 import type { AboutDraft } from '../../family/drafts';
 import { Checkbox } from '../ui';
 import fieldStyles from '../ui/Field.module.css';
@@ -10,6 +10,12 @@ const c = copy.setup.about;
 
 /** "your child is autistic" → "Your child is autistic", when there's no name yet. */
 const sentence = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
+
+const styleLabel: Record<LanguageStyle, (name: string) => string> = {
+  identity_first: c.styleIdentity,
+  person_first: c.stylePerson,
+  name_only: c.styleName,
+};
 
 /**
  * The basics, asked one question at a time. Once the name is in, every later question uses it.
@@ -83,7 +89,7 @@ export function AboutFields({
           onChange={(v) => set('languagesText', v)}
         />
         <ChoiceQuestion {...look} question={c.styleLegend(name)} hint={c.styleHint}>
-          {(['identity_first', 'person_first'] as const).map((value) => (
+          {LANGUAGE_STYLES.map((value) => (
             <div key={value} className={fieldStyles.checkRow}>
               <input
                 id={`${id}-${value}`}
@@ -94,7 +100,7 @@ export function AboutFields({
                 onChange={() => set('language_style', value)}
               />
               <label htmlFor={`${id}-${value}`} className={fieldStyles.checkLabel}>
-                {sentence(value === 'identity_first' ? c.styleIdentity(name) : c.stylePerson(name))}
+                {sentence(styleLabel[value](name))}
               </label>
             </div>
           ))}

@@ -23,17 +23,20 @@ describe('buildCard', () => {
       makeProfile(),
       [
         makeSection('avoid', {}, 'Raised voices'),
+        makeSection('everyday', {}, 'A water bottle by the bed'),
         makeSection('toileting', { what_to_do: 'Go straight away', signs: 'Taps the door twice' }),
       ],
       [],
       'your child',
     );
-    expect(model.sections.map((s) => s.key)).toEqual(['toileting', 'food_drink', 'overstimulation', 'calms', 'avoid']);
+    expect(model.sections.map((s) => s.key)).toEqual(['toileting', 'food_drink', 'overstimulation', 'calms', 'everyday', 'avoid']);
     expect(model.sections[0]!.lines).toEqual([
       { key: 'signs', label: 'How they show it', text: 'Taps the door twice' },
       { key: 'what_to_do', label: 'What to do', text: 'Go straight away' },
     ]);
-    expect(model.sections[4]!.lines).toEqual([{ text: 'Raised voices' }]);
+    expect(model.sections[4]!.title).toBe('Everyday needs');
+    expect(model.sections[4]!.lines).toEqual([{ text: 'A water bottle by the bed' }]);
+    expect(model.sections[5]!.lines).toEqual([{ text: 'Raised voices' }]);
     expect(model.sections[1]!.lines).toEqual([]);
   });
 
@@ -150,7 +153,7 @@ describe('parts of the card', () => {
   const bare = makeProfile({ connect_note: '', communication_modes: [], languages: [], who_to_call_phone: '' });
 
   it('lists every part in the order a worker reads it', () => {
-    expect(CARD_PARTS).toEqual(['about', 'toileting', 'food_drink', 'overstimulation', 'calms', 'avoid', 'cues', 'who']);
+    expect(CARD_PARTS).toEqual(['about', 'toileting', 'food_drink', 'overstimulation', 'calms', 'everyday', 'avoid', 'cues', 'who']);
   });
 
   it('counts a part as written only when a worker would read something in it', () => {

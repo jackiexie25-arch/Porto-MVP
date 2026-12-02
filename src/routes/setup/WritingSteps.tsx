@@ -130,6 +130,7 @@ export function SectionStep({ step, section }: { step: 3 | 4; section: 'toiletin
 interface CalmingDraft {
   overstimulation: SectionDraft;
   calms: SectionDraft;
+  everyday: SectionDraft;
   avoid: SectionDraft;
 }
 
@@ -140,12 +141,14 @@ export function CalmingStep() {
   const [draft, setDraft] = useState<CalmingDraft>(() => ({
     overstimulation: sectionDraftFrom(sections, 'overstimulation'),
     calms: sectionDraftFrom(sections, 'calms'),
+    everyday: sectionDraftFrom(sections, 'everyday'),
     avoid: sectionDraftFrom(sections, 'avoid'),
   }));
   const { state, flush } = useAutosave(draft, async (d) => {
     await Promise.all([
       saveSection('overstimulation', d.overstimulation),
       saveSection('calms', d.calms),
+      saveSection('everyday', d.everyday),
       saveSection('avoid', d.avoid),
     ]);
   });
@@ -170,6 +173,12 @@ export function CalmingStep() {
           onChange={(overstimulation) => setDraft((d) => ({ ...d, overstimulation }))}
         />
         <SectionFields section="calms" name={name} draft={draft.calms} onChange={(calms) => setDraft((d) => ({ ...d, calms }))} />
+        <SectionFields
+          section="everyday"
+          name={name}
+          draft={draft.everyday}
+          onChange={(everyday) => setDraft((d) => ({ ...d, everyday }))}
+        />
         <SectionFields section="avoid" name={name} draft={draft.avoid} onChange={(avoid) => setDraft((d) => ({ ...d, avoid }))} />
       </QuestionSheet>
     </SetupFrame>

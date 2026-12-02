@@ -73,6 +73,7 @@ describe('setup flow', () => {
     expect(stepFor('who')).toBe(WHO);
     expect(stepFor('toileting')).toBe(TOILETING);
     expect(stepFor('avoid')).toBe(5);
+    expect(stepFor('everyday')).toBe(5);
     expect(nextPath(5)).toBe('/setup/6');
     expect(nextPath(6)).toBe('/setup/ready');
   });
@@ -139,6 +140,29 @@ describe('setup steps', () => {
     await waitFor(() => expect(screen.getByTestId('path')).toHaveTextContent('/setup/2'));
     expect(saveProfile).toHaveBeenCalledWith(expect.objectContaining({ display_name: 'Ari' }));
     expect(saveProfile).toHaveBeenCalledWith({ setup_step: 2 });
+  });
+
+  it('offers a third way to describe the child: just their name', async () => {
+    const user = userEvent.setup();
+    profile = makeProfile({ display_name: 'Ari', setup_completed_at: null });
+    renderStep(1);
+    await user.click(screen.getByText(copy.setup.about.more('Ari')));
+    await user.click(screen.getByLabelText(copy.setup.about.styleName('Ari')));
+    await user.click(screen.getByRole('button', { name: copy.setup.continue }));
+    await waitFor(() => expect(screen.getByTestId('path')).toHaveTextContent('/setup/2'));
+    expect(saveProfile).toHaveBeenCalledWith(expect.objectContaining({ language_style: 'name_only' }));
+  });
+
+  it('the calming step asks what the child always needs, and saves it', async () => {
+    const user = userEvent.setup();
+    renderStep(5);
+    await user.type(
+      screen.getByLabelText(copy.sectionFields.everyday.ask(copy.setup.yourChild)),
+      'A water bottle by the bed',
+    );
+    await user.click(screen.getByRole('button', { name: copy.setup.continue }));
+    await waitFor(() => expect(screen.getByTestId('path')).toHaveTextContent('/setup/6'));
+    expect(saveSection).toHaveBeenCalledWith('everyday', { details: {}, body: 'A water bottle by the bed' });
   });
 
   it('every step can be skipped', async () => {

@@ -3,10 +3,10 @@
 export const COMMUNICATION_MODES = ['speech', 'echolalia', 'sounds', 'gestures', 'aac', 'other'] as const;
 export type CommunicationMode = (typeof COMMUNICATION_MODES)[number];
 
-export const LANGUAGE_STYLES = ['identity_first', 'person_first'] as const;
+export const LANGUAGE_STYLES = ['identity_first', 'person_first', 'name_only'] as const;
 export type LanguageStyle = (typeof LANGUAGE_STYLES)[number];
 
-export const CARD_SECTIONS = ['toileting', 'food_drink', 'overstimulation', 'calms', 'avoid'] as const;
+export const CARD_SECTIONS = ['toileting', 'food_drink', 'overstimulation', 'calms', 'everyday', 'avoid'] as const;
 export type CardSectionKind = (typeof CARD_SECTIONS)[number];
 
 export const CUE_TYPES = ['phrase', 'sound', 'gesture', 'behaviour', 'aac', 'other'] as const;
@@ -36,12 +36,13 @@ export interface Profile {
   updated_at: string;
 }
 
-/** Which prompt answers each section stores in `details`. Calms and avoid use `body`. Mirrors card_details_ok(). */
+/** Which prompt answers each section stores in `details`. Calms, everyday and avoid use `body`. Mirrors card_details_ok(). */
 export const SECTION_DETAIL_KEYS = {
   toileting: ['signs', 'what_to_do', 'avoid'],
   food_drink: ['signs', 'routines', 'avoid'],
   overstimulation: ['triggers', 'early_signs'],
   calms: [],
+  everyday: [],
   avoid: [],
 } as const satisfies Record<CardSectionKind, readonly string[]>;
 

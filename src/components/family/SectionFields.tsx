@@ -1,5 +1,6 @@
 import { copy } from '../../copy/en-AU';
 import { LIMITS, SECTION_DETAIL_KEYS, type CardSectionKind, type SectionDraft } from '../../data/types';
+import { isSingleAnswer } from '../../lib/card';
 import { WritingQuestion } from './Question';
 
 interface Prompt {
@@ -8,7 +9,7 @@ interface Prompt {
 }
 
 /**
- * The questions for one card section, asked with the child's name. Calms and avoid have one
+ * The questions for one card section, asked with the child's name. Calms, everyday and avoid have one
  * answer; the rest have two or three.
  */
 export function SectionFields({
@@ -28,7 +29,7 @@ export function SectionFields({
   level?: 2 | 3;
 }) {
   const look = { compact, level };
-  if (section === 'calms' || section === 'avoid') {
+  if (isSingleAnswer(section)) {
     const prompt: Prompt = copy.sectionFields[section];
     return (
       <WritingQuestion

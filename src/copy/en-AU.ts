@@ -700,6 +700,7 @@ export const copy = {
       styleHint: 'Porto will follow your words.',
       styleIdentity: (name: string) => `${name} is autistic`,
       stylePerson: (name: string) => `${name} has autism`,
+      styleName: (name: string) => `Just use ${name}’s name`,
       connectLabel: (name: string) => `What helps a new person connect with ${name}?`,
       connectHint: 'One sentence. It opens the card, so it’s the first thing a worker reads.',
       connectExample: 'Sit beside them, not in front, and wait for them to look at you.',
@@ -714,7 +715,7 @@ export const copy = {
     },
     calming: {
       heading: 'Calming',
-      intro: (name: string) => `What overwhelms ${name}, how to spot it early, and what helps.`,
+      intro: (name: string) => `What overwhelms ${name}, how to spot it early, what helps, and what they always need.`,
     },
     who: {
       heading: 'Who to call',
@@ -831,6 +832,10 @@ export const copy = {
       ask: (name: string) => `What helps ${name} calm?`,
       example: 'A quiet corner, headphones, squeezing a soft ball. Give them time.',
     },
+    everyday: {
+      ask: (name: string) => `What does ${name} always need, or always have with them?`,
+      example: 'A water bottle by the bed. Something soft to hold in their hands.',
+    },
     avoid: {
       ask: () => 'What makes things worse?',
       example: 'Touching them without warning, lots of questions, a raised voice.',
@@ -891,6 +896,7 @@ export const copy = {
       food_drink: () => 'Nothing yet on hunger, thirst or safe foods.',
       overstimulation: () => 'Nothing yet on triggers or early signs.',
       calms: (name: string) => `Nothing yet on what helps ${name} calm.`,
+      everyday: (name: string) => `Nothing yet on what ${name} always needs.`,
       avoid: () => 'Nothing yet on what makes things worse.',
       cues: () => 'No cues on the card yet.',
     },
@@ -906,6 +912,7 @@ export const copy = {
       food_drink: 'Food and drink',
       overstimulation: 'Overstimulation',
       calms: 'What calms',
+      everyday: 'Everyday needs',
       avoid: 'Please avoid',
       cues: 'Top cues',
       who: 'Who to call',

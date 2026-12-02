@@ -267,7 +267,8 @@ details:not([open]) > .summary .hide {
   line-height: var(--text-body-lg-lh);
 }
 
-.calms .passage {
+.calms .passage,
+.everyday .passage {
   color: var(--ink);
 }
 
